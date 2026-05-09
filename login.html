@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Fast Buka</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#1CB85A;--gd:#14A04D;--gp:#F0FBF4;--gl:#DCF5E8;
+  --bg:#fff;--bg2:#F7FAF8;
+  --t:#0D1117;--t2:#475569;--t3:#94A3B8;
+  --br:#E2EBE6;--br2:#C8DCCE;
+  --err:#EF4444;--err-bg:#FEF2F2;
+}
+html,body{height:100%}
+body{font-family:'Nunito',sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--t)}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:1.1}
+a{text-decoration:none;color:var(--g);font-weight:700;transition:color .18s}
+a:hover{color:var(--gd)}
+
+/* LAYOUT */
+.auth-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+
+/* LEFT PANEL — image + brand */
+.auth-left{
+  background:var(--t);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:40px;
+}
+.auth-left-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1567364816519-cbc0c8986c96?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+  opacity:.35;
+}
+.auth-left-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom, rgba(13,17,23,.3) 0%, rgba(13,17,23,.85) 100%);
+}
+.auth-left > *{position:relative;z-index:2}
+.auth-brand{display:flex;align-items:center;gap:10px}
+.auth-brand-text{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;color:#fff;letter-spacing:-.04em}
+.auth-brand-text span{color:var(--g)}
+.auth-quote{color:rgba(255,255,255,.9)}
+.auth-quote h2{font-size:clamp(28px,2.5vw,38px);margin-bottom:14px;letter-spacing:-.03em}
+.auth-quote p{font-size:15px;color:rgba(255,255,255,.55);line-height:1.7;max-width:340px}
+.auth-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.auth-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  border-radius:50px;padding:7px 14px;
+  font-size:13px;font-weight:700;color:rgba(255,255,255,.8);
+}
+.auth-pill i{font-size:14px;color:var(--g)}
+
+/* RIGHT PANEL — form */
+.auth-right{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:48px 40px;
+  background:var(--bg);
+}
+.auth-form-wrap{width:100%;max-width:400px}
+
+.auth-top{margin-bottom:36px}
+.auth-top h1{font-size:28px;letter-spacing:-.03em;margin-bottom:6px}
+.auth-top p{color:var(--t2);font-size:15px;font-weight:500}
+
+/* FORM */
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--t);margin-bottom:7px;letter-spacing:.01em}
+.field-wrap{position:relative}
+.field-wrap i.fi-ico{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-size:18px;color:var(--t3);pointer-events:none;
+  transition:color .18s;
+}
+.field-wrap input{
+  width:100%;height:48px;
+  border:1.5px solid var(--br);border-radius:10px;
+  padding:0 44px 0 44px;
+  font-family:'Nunito',sans-serif;font-size:15px;font-weight:500;
+  color:var(--t);background:var(--bg);
+  transition:all .18s;outline:none;
+}
+.field-wrap input::placeholder{color:var(--t3)}
+.field-wrap input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(28,184,90,.12)}
+.field-wrap input:focus ~ i.fi-ico, .field-wrap:focus-within .fi-ico{color:var(--g)}
+.pw-toggle{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  font-size:18px;color:var(--t3);cursor:pointer;
+  transition:color .18s;background:none;border:none;padding:0;
+  display:flex;align-items:center;
+}
+.pw-toggle:hover{color:var(--t)}
+
+.field-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.field-meta label{margin-bottom:0}
+.field-meta a{font-size:13px}
+
+.check-row{display:flex;align-items:center;gap:9px;margin-bottom:22px}
+.check-row input[type=checkbox]{
+  width:17px;height:17px;border-radius:5px;
+  border:1.5px solid var(--br2);cursor:pointer;
+  accent-color:var(--g);
+}
+.check-row label{font-size:14px;color:var(--t2);font-weight:500;cursor:pointer}
+
+.btn-submit{
+  width:100%;height:50px;
+  background:var(--g);color:#fff;
+  border:none;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.btn-submit:hover{background:var(--gd);transform:translateY(-2px);box-shadow:0 8px 24px rgba(28,184,90,.3)}
+.btn-submit:active{transform:translateY(0)}
+
+.divider{
+  display:flex;align-items:center;gap:14px;
+  margin:22px 0;color:var(--t3);font-size:13px;font-weight:600;
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--br)}
+
+.social-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.soc-btn{
+  height:44px;border:1.5px solid var(--br);border-radius:10px;
+  background:var(--bg);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:var(--t);
+  transition:all .18s;
+}
+.soc-btn:hover{border-color:var(--br2);background:var(--bg2)}
+.soc-btn i{font-size:18px}
+
+.auth-footer{text-align:center;font-size:14px;color:var(--t2);margin-top:22px}
+
+/* Error state */
+.field.error .field-wrap input{border-color:var(--err);background:var(--err-bg)}
+.field-error{font-size:12px;color:var(--err);font-weight:600;margin-top:5px;display:none}
+.field.error .field-error{display:block}
+
+/* Loading state */
+.btn-submit.loading{pointer-events:none;opacity:.8}
+.spinner{
+  width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin .7s linear infinite;display:none;
+}
+.btn-submit.loading .spinner{display:block}
+.btn-submit.loading .btn-text{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Success toast */
+.toast{
+  position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-80px);
+  background:var(--t);color:#fff;
+  border-radius:50px;padding:12px 22px;
+  font-size:14px;font-weight:700;
+  display:flex;align-items:center;gap:9px;
+  transition:transform .4s cubic-bezier(.22,.8,.22,1);
+  z-index:999;white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast i{font-size:18px;color:var(--g)}
+
+@media(max-width:768px){
+  .auth-wrap{grid-template-columns:1fr}
+  .auth-left{display:none}
+  .auth-right{padding:40px 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">
+  <i class="ti ti-check"></i>
+  <span>Signed in successfully — redirecting…</span>
+</div>
+
+<div class="auth-wrap">
+
+  <!-- LEFT: brand panel -->
+  <div class="auth-left">
+    <div class="auth-left-img"></div>
+    <div class="auth-left-overlay"></div>
+
+    <a href="fast-buka.html" class="auth-brand">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="#1CB85A"/>
+        <path d="M13 17h14l-1.8 11H14.8L13 17z" fill="white"/>
+        <path d="M16.5 17v-2a3.5 3.5 0 017 0v2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="17.2" cy="22.2" r="1.1" fill="#1CB85A"/>
+        <circle cx="22.8" cy="22.2" r="1.1" fill="#1CB85A"/>
+        <path d="M17.8 25.8c.7.8 4.2.8 4.8 0" stroke="#1CB85A" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span class="auth-brand-text">Fast<span>Buka</span></span>
+    </a>
+
+    <div class="auth-quote">
+      <h2>Your favourite<br>buka, delivered.</h2>
+      <p>Order from local bukas, home chefs, and grocery stores near you — fast, fresh, and reliable.</p>
+      <div class="auth-pills">
+        <span class="auth-pill"><i class="ti ti-motorbike"></i> Fast delivery</span>
+        <span class="auth-pill"><i class="ti ti-wallet"></i> Crypto payments</span>
+        <span class="auth-pill"><i class="ti ti-shield-check"></i> Secure</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: form panel -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+
+      <div class="auth-top">
+        <h1>Welcome back</h1>
+        <p>Sign in to your Fast Buka account</p>
+      </div>
+
+      <div class="social-btns">
+        <button class="soc-btn" onclick="socialLogin('Google')">
+          <i class="ti ti-brand-google"></i> Google
+        </button>
+        <button class="soc-btn" onclick="socialLogin('Apple')">
+          <i class="ti ti-brand-apple"></i> Apple
+        </button>
+      </div>
+
+      <div class="divider">or continue with email</div>
+
+      <form id="loginForm" novalidate>
+        <div class="field" id="f-email">
+          <label for="email">Email address</label>
+          <div class="field-wrap">
+            <i class="fi-ico ti ti-mail"></i>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+          </div>
+          <div class="field-error">Please enter a valid email address</div>
+        </div>
+
+        <div class="field" id="f-password">
+          <div class="field-meta">
+            <label for="password">Password</label>
+            <a href="#">Forgot password?</a>
+          </div>
+          <div class="field-wrap">
+            <i class="fi-ico ti ti-lock"></i>
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password"/>
+            <button type="button" class="pw-toggle" id="pwToggle" onclick="togglePw()">
+              <i class="ti ti-eye" id="pwIcon"></i>
+            </button>
+          </div>
+          <div class="field-error">Password must be at least 8 characters</div>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="remember"/>
+          <label for="remember">Keep me signed in for 30 days</label>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span class="btn-text">Sign In <i class="ti ti-arrow-right" style="font-size:17px"></i></span>
+          <div class="spinner"></div>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="signup.html">Create one — it's free</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+function togglePw() {
+  const inp = document.getElementById('password');
+  const ico = document.getElementById('pwIcon');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    ico.className = 'ti ti-eye-off';
+  } else {
+    inp.type = 'password';
+    ico.className = 'ti ti-eye';
+  }
+}
+
+function validate() {
+  let ok = true;
+  const email = document.getElementById('email');
+  const pw = document.getElementById('password');
+  const fe = document.getElementById('f-email');
+  const fp = document.getElementById('f-password');
+
+  fe.classList.remove('error');
+  fp.classList.remove('error');
+
+  const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRx.test(email.value.trim())) { fe.classList.add('error'); ok = false; }
+  if (pw.value.length < 8) { fp.classList.add('error'); ok = false; }
+  return ok;
+}
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (!validate()) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => { window.location.href = 'fast-buka.html'; }, 1600);
+  }, 1400);
+});
+
+function socialLogin(provider) {
+  const toast = document.getElementById('toast');
+  toast.querySelector('span').textContent = `Continuing with ${provider}…`;
+  toast.classList.add('show');
+  setTimeout(() => { window.location.href = 'fast-buka.html'; }, 1800);
+}
+
+// Clear error on input
+['email','password'].forEach(id => {
+  document.getElementById(id).addEventListener('input', function() {
+    this.closest('.field').classList.remove('error');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — Fast Buka</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#1CB85A;--gd:#14A04D;--gp:#F0FBF4;--gl:#DCF5E8;--gm:#A8E6C3;
+  --bg:#fff;--bg2:#F7FAF8;--bg3:#EFF4F1;
+  --t:#0D1117;--t2:#475569;--t3:#94A3B8;
+  --br:#E2EBE6;--br2:#C8DCCE;
+  --err:#EF4444;--err-bg:#FEF2F2;
+}
+html,body{height:100%}
+body{font-family:'Nunito',sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--bg2);color:var(--t)}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:1.1}
+a{text-decoration:none;color:var(--g);font-weight:700;transition:color .18s}
+a:hover{color:var(--gd)}
+
+/* PAGE SHELL */
+.page{min-height:100vh;display:flex;flex-direction:column}
+
+/* TOP BAR */
+.topbar{
+  height:64px;background:var(--bg);
+  border-bottom:1px solid var(--br);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;flex-shrink:0;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-t{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;color:var(--t);letter-spacing:-.04em}
+.brand-t span{color:var(--g)}
+.topbar-right{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--t2);font-weight:500}
+
+/* PROGRESS BAR */
+.progress-wrap{
+  background:var(--bg);border-bottom:1px solid var(--br);
+  padding:0 32px;height:52px;
+  display:flex;align-items:center;justify-content:center;
+}
+.progress-steps{display:flex;align-items:center;gap:0}
+.ps{
+  display:flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:700;color:var(--t3);
+  padding:0 16px;position:relative;
+}
+.ps.active{color:var(--t)}
+.ps.done{color:var(--g)}
+.ps-num{
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;
+  background:var(--bg3);color:var(--t3);
+  transition:all .3s;flex-shrink:0;
+}
+.ps.active .ps-num{background:var(--g);color:#fff}
+.ps.done .ps-num{background:var(--gl);color:var(--g)}
+.ps-line{width:40px;height:1.5px;background:var(--br);flex-shrink:0}
+.ps.done + .ps-line{background:var(--gm)}
+
+/* MAIN CONTENT */
+.main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:40px 24px 60px}
+.signup-card{background:var(--bg);border-radius:20px;border:1px solid var(--br);width:100%;box-shadow:0 2px 20px rgba(0,0,0,.06)}
+
+/* STEP 1 — role selection */
+.step1{padding:44px 44px 36px}
+.step1-head{text-align:center;margin-bottom:38px}
+.step1-head h1{font-size:28px;letter-spacing:-.03em;margin-bottom:7px}
+.step1-head p{color:var(--t2);font-size:15px;font-weight:500}
+
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.role-card{
+  border:2px solid var(--br);border-radius:16px;
+  padding:28px 22px;cursor:pointer;
+  transition:all .22s;position:relative;
+  text-align:center;
+  background:var(--bg);
+}
+.role-card:hover{border-color:var(--gm);background:var(--gp);transform:translateY(-3px)}
+.role-card.selected{
+  border-color:var(--g);background:var(--gp);
+  box-shadow:0 0 0 4px rgba(28,184,90,.1);
+}
+.role-check{
+  position:absolute;top:14px;right:14px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--g);
+  display:none;align-items:center;justify-content:center;
+}
+.role-check i{font-size:12px;color:#fff}
+.role-card.selected .role-check{display:flex}
+.role-ico{
+  width:56px;height:56px;border-radius:16px;
+  background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  transition:all .22s;
+}
+.role-ico i{font-size:26px;color:var(--t3);transition:color .22s}
+.role-card:hover .role-ico,.role-card.selected .role-ico{background:var(--gl)}
+.role-card:hover .role-ico i,.role-card.selected .role-ico i{color:var(--g)}
+.role-card h3{font-size:17px;margin-bottom:6px}
+.role-card p{font-size:13px;color:var(--t2);line-height:1.55}
+.role-tag{
+  display:inline-block;margin-top:10px;
+  font-size:11px;font-weight:700;padding:3px 10px;border-radius:50px;
+  background:var(--bg3);color:var(--t3);
+  transition:all .22s;
+}
+.role-card:hover .role-tag,.role-card.selected .role-tag{background:var(--gl);color:var(--gd)}
+
+.step1-footer{
+  display:flex;justify-content:flex-end;
+  padding-top:28px;border-top:1px solid var(--br);margin-top:28px;
+}
+.role-error{
+  font-size:13px;color:var(--err);font-weight:700;
+  display:none;align-items:center;gap:6px;
+  margin-right:auto;
+}
+.role-error i{font-size:15px}
+.role-error.show{display:flex}
+
+/* STEP 2 — account form */
+.step2{padding:44px 44px 36px;display:none}
+.step2-head{margin-bottom:30px}
+.step2-head h1{font-size:26px;letter-spacing:-.03em;margin-bottom:5px}
+.step2-head p{color:var(--t2);font-size:14px;font-weight:500}
+.role-chosen{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--gp);border:1px solid var(--gl);
+  border-radius:50px;padding:5px 14px 5px 8px;
+  font-size:13px;font-weight:700;color:var(--gd);
+  margin-bottom:20px;
+}
+.role-chosen i{font-size:15px}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.form-grid .field{grid-column:1/2}
+.form-grid .field.full{grid-column:1/3}
+
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--t);margin-bottom:7px}
+.field-wrap{position:relative}
+.field-wrap .fi{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--t3);pointer-events:none;transition:color .18s}
+.field-wrap:focus-within .fi{color:var(--g)}
+.field-wrap input,.field-wrap select{
+  width:100%;height:48px;
+  border:1.5px solid var(--br);border-radius:10px;
+  padding:0 14px 0 44px;
+  font-family:'Nunito',sans-serif;font-size:15px;font-weight:500;
+  color:var(--t);background:var(--bg);
+  transition:all .18s;outline:none;
+  appearance:none;
+}
+.field-wrap input::placeholder{color:var(--t3)}
+.field-wrap input:focus,.field-wrap select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(28,184,90,.12)}
+.field-wrap select{cursor:pointer}
+.select-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:16px;color:var(--t3)}
+.pw-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--t3);cursor:pointer;background:none;border:none;padding:0;display:flex;align-items:center;transition:color .18s}
+.pw-toggle:hover{color:var(--t)}
+
+.field-error{font-size:12px;color:var(--err);font-weight:600;margin-top:5px;display:none}
+.field.error .field-wrap input,.field.error .field-wrap select{border-color:var(--err);background:var(--err-bg)}
+.field.error .field-error{display:block}
+
+/* Password strength */
+.pw-strength{margin-top:8px}
+.pw-bar{height:4px;border-radius:2px;background:var(--br);overflow:hidden;margin-bottom:4px}
+.pw-fill{height:100%;border-radius:2px;width:0;transition:all .3s}
+.pw-label{font-size:12px;font-weight:700;color:var(--t3)}
+
+/* Wallet info box */
+.wallet-box{
+  background:var(--gp);border:1px solid var(--gl);
+  border-radius:12px;padding:16px 18px;
+  display:flex;align-items:flex-start;gap:13px;
+  margin-bottom:20px;
+}
+.wallet-box-ico{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--gl);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+.wallet-box-ico i{font-size:18px;color:var(--gd)}
+.wallet-box h4{font-size:14px;margin-bottom:3px;color:var(--gd)}
+.wallet-box p{font-size:13px;color:var(--t2);line-height:1.6}
+
+/* Business fields (for owner) */
+.owner-fields{display:none}
+.owner-fields.show{display:contents}
+
+/* Terms */
+.terms-row{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:22px;padding-top:4px;
+}
+.terms-row input[type=checkbox]{
+  width:17px;height:17px;border-radius:5px;flex-shrink:0;
+  border:1.5px solid var(--br2);cursor:pointer;
+  accent-color:var(--g);margin-top:2px;
+}
+.terms-row label{font-size:14px;color:var(--t2);font-weight:500;line-height:1.5;cursor:pointer}
+
+.step2-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:24px;border-top:1px solid var(--br);
+}
+.btn-back{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;
+  color:var(--t2);padding:11px 18px;border-radius:50px;
+  border:1.5px solid var(--br);background:transparent;cursor:pointer;
+  transition:all .18s;
+}
+.btn-back:hover{border-color:var(--br2);color:var(--t)}
+.btn-back i{font-size:16px}
+.btn-submit{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:50px;padding:0 34px;
+  background:var(--g);color:#fff;
+  border:none;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.btn-submit:hover{background:var(--gd);transform:translateY(-2px);box-shadow:0 8px 24px rgba(28,184,90,.3)}
+.btn-submit.loading{pointer-events:none;opacity:.8}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.btn-submit.loading .spinner{display:block}
+.btn-submit.loading .btn-text{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* STEP 3 — success */
+.step3{padding:64px 44px;text-align:center;display:none}
+.success-ico{
+  width:80px;height:80px;border-radius:50%;
+  background:var(--gl);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 28px;
+  animation:scaleIn .5s cubic-bezier(.22,.8,.22,1);
+}
+@keyframes scaleIn{from{transform:scale(0)}to{transform:scale(1)}}
+.success-ico i{font-size:40px;color:var(--g)}
+.step3 h2{font-size:28px;letter-spacing:-.03em;margin-bottom:10px}
+.step3 p{color:var(--t2);font-size:16px;line-height:1.7;max-width:400px;margin:0 auto 28px}
+.wallet-reveal{
+  background:var(--bg3);border-radius:12px;
+  padding:16px 20px;margin:0 auto 32px;
+  max-width:420px;text-align:left;
+  border:1px solid var(--br);
+}
+.wr-label{font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.wr-addr{font-family:monospace;font-size:13px;color:var(--t);word-break:break-all;line-height:1.6}
+.wr-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--gl);color:var(--gd);
+  border-radius:50px;padding:3px 10px;
+  font-size:11px;font-weight:700;margin-top:8px;
+}
+.step3-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Toast */
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-80px);background:var(--t);color:#fff;border-radius:50px;padding:12px 22px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px;transition:transform .4s cubic-bezier(.22,.8,.22,1);z-index:999;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast i{font-size:18px;color:var(--g)}
+
+@media(max-width:720px){
+  .topbar{padding:0 20px}
+  .step1,.step2,.step3{padding:28px 22px}
+  .roles{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .field.full{grid-column:1/2}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"><i class="ti ti-check"></i><span id="toastMsg">Account created!</span></div>
+
+<div class="page">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <a href="fast-buka.html" class="brand">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="#1CB85A"/>
+        <path d="M13 17h14l-1.8 11H14.8L13 17z" fill="white"/>
+        <path d="M16.5 17v-2a3.5 3.5 0 017 0v2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="17.2" cy="22.2" r="1.1" fill="#1CB85A"/>
+        <circle cx="22.8" cy="22.2" r="1.1" fill="#1CB85A"/>
+        <path d="M17.8 25.8c.7.8 4.2.8 4.8 0" stroke="#1CB85A" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-t">Fast<span>Buka</span></span>
+    </a>
+    <div class="topbar-right">
+      Already have an account? <a href="login.html">Sign in</a>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-steps">
+      <div class="ps active" id="ps1"><div class="ps-num" id="pn1">1</div> Choose role</div>
+      <div class="ps-line" id="pl1"></div>
+      <div class="ps" id="ps2"><div class="ps-num" id="pn2">2</div> Your details</div>
+      <div class="ps-line" id="pl2"></div>
+      <div class="ps" id="ps3"><div class="ps-num" id="pn3">3</div> Done</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="signup-card" style="max-width:760px">
+
+      <!-- STEP 1: Choose role -->
+      <div class="step1" id="step1">
+        <div class="step1-head">
+          <h1>How will you use Fast Buka?</h1>
+          <p>Pick your role to get the right account for you. You can always add more later.</p>
+        </div>
+
+        <div class="roles">
+          <div class="role-card" id="rc-customer" onclick="selectRole('customer')">
+            <div class="role-check"><i class="ti ti-check"></i></div>
+            <div class="role-ico"><i class="ti ti-user"></i></div>
+            <h3>Customer</h3>
+            <p>Order food, groceries, and household items from local sellers near you.</p>
+            <span class="role-tag">Order & receive</span>
+          </div>
+          <div class="role-card" id="rc-owner" onclick="selectRole('owner')">
+            <div class="role-check"><i class="ti ti-check"></i></div>
+            <div class="role-ico"><i class="ti ti-building-store"></i></div>
+            <h3>Buka / Shop Owner</h3>
+            <p>List your kitchen, stall, or store and start receiving customer orders.</p>
+            <span class="role-tag">Sell & earn</span>
+          </div>
+          <div class="role-card" id="rc-rider" onclick="selectRole('rider')">
+            <div class="role-check"><i class="ti ti-check"></i></div>
+            <div class="role-ico"><i class="ti ti-motorbike"></i></div>
+            <h3>Dispatch Rider</h3>
+            <p>Accept local delivery requests and earn per drop on your own schedule.</p>
+            <span class="role-tag">Deliver & get paid</span>
+          </div>
+        </div>
+
+        <div class="step1-footer">
+          <div class="role-error" id="roleError">
+            <i class="ti ti-alert-circle"></i> Please select a role to continue
+          </div>
+          <button class="btn-submit" onclick="goToStep2()" style="height:48px;padding:0 28px">
+            Continue <i class="ti ti-arrow-right" style="font-size:17px"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Account details -->
+      <div class="step2" id="step2">
+        <div class="step2-head">
+          <div class="role-chosen" id="roleChosen">
+            <i class="ti ti-user" id="roleChosenIcon"></i>
+            <span id="roleChosenLabel">Customer</span>
+          </div>
+          <h1>Create your account</h1>
+          <p>Fill in your details below. It only takes a minute.</p>
+        </div>
+
+        <div class="wallet-box">
+          <div class="wallet-box-ico"><i class="ti ti-wallet"></i></div>
+          <div>
+            <h4>Your BNB Smart Chain wallet will be auto-created</h4>
+            <p>A secure blockchain wallet is generated for your account at no cost — you can use it to pay with USDT or fund it with Naira via our fiat on-ramp.</p>
+          </div>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <div class="form-grid">
+            <div class="field" id="f-fname">
+              <label>First name</label>
+              <div class="field-wrap">
+                <i class="fi ti ti-user"></i>
+                <input type="text" id="fname" placeholder="Adaeze"/>
+              </div>
+              <div class="field-error">Enter your first name</div>
+            </div>
+            <div class="field" id="f-lname">
+              <label>Last name</label>
+              <div class="field-wrap">
+                <i class="fi ti ti-user"></i>
+                <input type="text" id="lname" placeholder="Okonkwo"/>
+              </div>
+              <div class="field-error">Enter your last name</div>
+            </div>
+            <div class="field full" id="f-email">
+              <label>Email address</label>
+              <div class="field-wrap">
+                <i class="fi ti ti-mail"></i>
+                <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+              </div>
+              <div class="field-error">Enter a valid email address</div>
+            </div>
+            <div class="field full" id="f-phone">
+              <label>Phone number</label>
+              <div class="field-wrap">
+                <i class="fi ti ti-phone"></i>
+                <input type="tel" id="phone" placeholder="0801 234 5678" style="padding-left:44px"/>
+              </div>
+              <div class="field-error">Enter a valid phone number</div>
+            </div>
+            <div class="field full" id="f-state">
+              <label>State</label>
+              <div class="field-wrap">
+                <i class="fi ti ti-map-pin"></i>
+                <select id="state">
+                  <option value="">Select your state</option>
+                  <option>Lagos</option><option>Abuja (FCT)</option><option>Rivers</option>
+                  <option>Kano</option><option>Oyo</option><option>Enugu</option>
+                  <option>Delta</option><option>Anambra</option><option>Kaduna</option>
+                  <option>Other</option>
+                </select>
+                <i class="ti ti-chevron-down select-arrow"></i>
+              </div>
+              <div class="field-error">Please select your state</div>
+            </div>
+
+            <!-- Owner-specific fields -->
+            <div class="owner-fields" id="ownerFields">
+              <div class="field full" id="f-bizname">
+                <label>Business / Buka name</label>
+                <div class="field-wrap">
+                  <i class="fi ti ti-building-store"></i>
+                  <input type="text" id="bizname" placeholder="Mama Ngozi's Kitchen"/>
+                </div>
+                <div class="field-error">Enter your buka or business name</div>
+              </div>
+              <div class="field full" id="f-biztype">
+                <label>What do you sell?</label>
+                <div class="field-wrap">
+                  <i class="fi ti ti-category"></i>
+                  <select id="biztype">
+                    <option value="">Select category</option>
+                    <option>Local cooked food</option>
+                    <option>Home-baked goods & snacks</option>
+                    <option>Fresh groceries & produce</option>
+                    <option>Household items & toiletries</option>
+                    <option>Beverages & drinks</option>
+                    <option>Mixed / multiple categories</option>
+                  </select>
+                  <i class="ti ti-chevron-down select-arrow"></i>
+                </div>
+                <div class="field-error">Please select what you sell</div>
+              </div>
+            </div>
+
+            <!-- Rider-specific fields -->
+            <div class="rider-fields" id="riderFields" style="display:none">
+              <div class="field full" id="f-vehicle">
+                <label>Vehicle type</label>
+                <div class="field-wrap">
+                  <i class="fi ti ti-motorbike"></i>
+                  <select id="vehicle">
+                    <option value="">Select vehicle</option>
+                    <option>Motorcycle (Okada)</option>
+                    <option>Bicycle</option>
+                    <option>Car</option>
+                    <option>Tricycle (Keke)</option>
+                  </select>
+                  <i class="ti ti-chevron-down select-arrow"></i>
+                </div>
+                <div class="field-error">Please select your vehicle type</div>
+              </div>
+            </div>
+
+            <div class="field full" id="f-password">
+              <label>Password</label>
+              <div class="field-wrap">
+                <i class="fi ti ti-lock"></i>
+                <input type="password" id="password" placeholder="Create a strong password" oninput="checkStrength(this.value)"/>
+                <button type="button" class="pw-toggle" onclick="togglePw()"><i class="ti ti-eye" id="pwIcon"></i></button>
+              </div>
+              <div class="pw-strength">
+                <div class="pw-bar"><div class="pw-fill" id="pwFill"></div></div>
+                <span class="pw-label" id="pwLabel">Enter a password</span>
+              </div>
+              <div class="field-error">Password must be at least 8 characters</div>
+            </div>
+          </div>
+
+          <div class="terms-row">
+            <input type="checkbox" id="terms"/>
+            <label for="terms">I agree to Fast Buka's <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>. I understand a BNB Smart Chain wallet will be created for my account.</label>
+          </div>
+
+          <div class="step2-footer">
+            <button type="button" class="btn-back" onclick="goToStep1()">
+              <i class="ti ti-arrow-left"></i> Back
+            </button>
+            <button type="submit" class="btn-submit" id="createBtn">
+              <span class="btn-text">Create Account <i class="ti ti-arrow-right" style="font-size:16px"></i></span>
+              <div class="spinner"></div>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 3: Success -->
+      <div class="step3" id="step3">
+        <div class="success-ico"><i class="ti ti-check"></i></div>
+        <h2>Account created!</h2>
+        <p id="successMsg">Welcome to Fast Buka. Your account is ready and your BNB wallet has been generated.</p>
+        <div class="wallet-reveal">
+          <div class="wr-label">Your BNB Smart Chain wallet address</div>
+          <div class="wr-addr" id="walletAddr"></div>
+          <span class="wr-badge"><i class="ti ti-check" style="font-size:11px"></i> Auto-generated · BEP-20 ready</span>
+        </div>
+        <div class="step3-actions">
+          <a href="fast-buka.html" class="btn-submit" style="text-decoration:none">
+            <i class="ti ti-home" style="font-size:17px"></i> Go to Fast Buka
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+let selectedRole = null;
+
+// Pre-select role from URL params
+(function(){
+  const p = new URLSearchParams(window.location.search);
+  const r = p.get('role');
+  if (r && ['customer','owner','rider'].includes(r)) selectRole(r);
+})();
+
+function selectRole(role) {
+  selectedRole = role;
+  ['customer','owner','rider'].forEach(r => {
+    document.getElementById('rc-'+r).classList.toggle('selected', r===role);
+  });
+  document.getElementById('roleError').classList.remove('show');
+}
+
+function goToStep2() {
+  if (!selectedRole) {
+    document.getElementById('roleError').classList.add('show');
+    return;
+  }
+  // Set role label
+  const labels = {customer:'Customer Account', owner:'Buka / Shop Owner', rider:'Dispatch Rider'};
+  const icons = {customer:'ti-user', owner:'ti-building-store', rider:'ti-motorbike'};
+  document.getElementById('roleChosenLabel').textContent = labels[selectedRole];
+  document.getElementById('roleChosenIcon').className = 'ti '+icons[selectedRole];
+
+  // Show/hide role-specific fields
+  document.getElementById('ownerFields').className = selectedRole==='owner' ? 'owner-fields show' : 'owner-fields';
+  document.getElementById('riderFields').style.display = selectedRole==='rider' ? 'contents' : 'none';
+
+  setStep(2);
+}
+
+function goToStep1() { setStep(1); }
+
+function setStep(n) {
+  document.getElementById('step1').style.display = n===1 ? 'block' : 'none';
+  document.getElementById('step2').style.display = n===2 ? 'block' : 'none';
+  document.getElementById('step3').style.display = n===3 ? 'block' : 'none';
+
+  [1,2,3].forEach(i => {
+    const ps = document.getElementById('ps'+i);
+    ps.classList.remove('active','done');
+    const pn = document.getElementById('pn'+i);
+    if (i < n) { ps.classList.add('done'); pn.innerHTML = '<i class="ti ti-check" style="font-size:13px"></i>'; }
+    else if (i===n) ps.classList.add('active');
+  });
+  [1,2].forEach(i => {
+    const l = document.getElementById('pl'+i);
+    if(l) l.style.background = i < n ? 'var(--gm)' : 'var(--br)';
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function togglePw() {
+  const inp = document.getElementById('password');
+  const ico = document.getElementById('pwIcon');
+  inp.type = inp.type==='password' ? 'text' : 'password';
+  ico.className = inp.type==='text' ? 'ti ti-eye-off' : 'ti ti-eye';
+}
+
+function checkStrength(val) {
+  const fill = document.getElementById('pwFill');
+  const label = document.getElementById('pwLabel');
+  const levels = [
+    {test: v=>v.length===0, pct:0, color:'', text:'Enter a password'},
+    {test: v=>v.length<6, pct:25, color:'#EF4444', text:'Too short'},
+    {test: v=>v.length<8, pct:50, color:'#F97316', text:'Weak'},
+    {test: v=>!/[A-Z]/.test(v)||!/[0-9]/.test(v), pct:75, color:'#EAB308', text:'Almost there'},
+    {test: ()=>true, pct:100, color:'#1CB85A', text:'Strong password'}
+  ];
+  const l = levels.find(l=>l.test(val));
+  fill.style.width = l.pct+'%';
+  fill.style.background = l.color;
+  label.textContent = l.text;
+  label.style.color = l.color||'var(--t3)';
+}
+
+function validateStep2() {
+  let ok = true;
+  const checks = [
+    ['f-fname','fname', v=>v.trim().length>0],
+    ['f-lname','lname', v=>v.trim().length>0],
+    ['f-email','email', v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+    ['f-phone','phone', v=>v.replace(/\D/g,'').length>=10],
+    ['f-state','state', v=>v!==''],
+    ['f-password','password', v=>v.length>=8],
+  ];
+  if(selectedRole==='owner') {
+    checks.push(['f-bizname','bizname',v=>v.trim().length>0]);
+    checks.push(['f-biztype','biztype',v=>v!=='']);
+  }
+  if(selectedRole==='rider') {
+    checks.push(['f-vehicle','vehicle',v=>v!=='']);
+  }
+  checks.forEach(([fid,iid,fn])=>{
+    const field = document.getElementById(fid);
+    const inp = document.getElementById(iid);
+    if(field && inp) {
+      field.classList.remove('error');
+      if(!fn(inp.value)){field.classList.add('error'); ok=false;}
+    }
+  });
+  if(!document.getElementById('terms').checked) ok=false;
+  return ok;
+}
+
+document.getElementById('signupForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if(!validateStep2()) return;
+
+  const btn = document.getElementById('createBtn');
+  btn.classList.add('loading');
+
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    // Generate a fake wallet address for demo
+    const hex='0123456789abcdef';
+    let addr='0x';
+    for(let i=0;i<40;i++) addr+=hex[Math.floor(Math.random()*16)];
+    document.getElementById('walletAddr').textContent = addr;
+
+    const msgs = {
+      customer:'Welcome to Fast Buka! Start browsing local bukas and shops near you.',
+      owner:'Your buka profile is ready. Start listing your menu and receiving orders.',
+      rider:'You\'re registered as a rider. Accept your first delivery and start earning.'
+    };
+    document.getElementById('successMsg').textContent = msgs[selectedRole];
+    setStep(3);
+  }, 1600);
+});
+
+// Clear field errors on input
+document.querySelectorAll('input,select').forEach(el=>{
+  el.addEventListener('input',()=>el.closest('.field')?.classList.remove('error'));
+  el.addEventListener('change',()=>el.closest('.field')?.classList.remove('error'));
+});
+</script>
+</body>
+</html>

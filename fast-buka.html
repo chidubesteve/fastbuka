@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fast Buka — Order Local. Delivered Fast.</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#1CB85A;
+  --gd:#14A04D;
+  --gp:#F0FBF4;
+  --gl:#DCF5E8;
+  --gm:#A8E6C3;
+  --bg:#FFFFFF;
+  --bg2:#F7FAF8;
+  --bg3:#EFF4F1;
+  --t:#0D1117;
+  --t2:#475569;
+  --t3:#94A3B8;
+  --br:#E2EBE6;
+  --br2:#C8DCCE;
+  --r:12px;
+  --rl:20px;
+  --rx:28px;
+  --sh:0 2px 12px rgba(0,0,0,.07);
+  --shm:0 8px 32px rgba(0,0,0,.1);
+  --shl:0 24px 64px rgba(0,0,0,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:'Nunito',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1;font-weight:800}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+.container{max-width:1140px;margin:0 auto;padding:0 28px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .2s;border:none;white-space:nowrap}
+.btn i{font-size:17px;line-height:1}
+.btn-g{background:var(--g);color:#fff}
+.btn-g:hover{background:var(--gd);transform:translateY(-2px);box-shadow:0 8px 24px rgba(28,184,90,.32)}
+.btn-ol{background:transparent;border:2px solid var(--br2);color:var(--t)}
+.btn-ol:hover{border-color:var(--g);color:var(--g);transform:translateY(-2px)}
+.btn-wh{background:#fff;color:var(--t);box-shadow:var(--sh)}
+.btn-wh:hover{box-shadow:var(--shm);transform:translateY(-2px)}
+.btn-lg{padding:16px 32px;font-size:16px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--br);height:68px}
+.nav-i{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-t{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;color:var(--t);letter-spacing:-.04em}
+.logo-t span{color:var(--g)}
+.nl{display:flex;align-items:center;gap:30px}
+.nl a{font-weight:600;font-size:14px;color:var(--t2);transition:color .18s}
+.nl a:hover{color:var(--t)}
+.na{display:flex;align-items:center;gap:10px}
+.signin{font-weight:700;font-size:14px;color:var(--t2);padding:9px 16px;border-radius:50px;transition:all .18s}
+.signin:hover{background:var(--bg3);color:var(--t)}
+
+/* HERO */
+.hero{padding:128px 0 72px;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gp);border:1.5px solid var(--gl);border-radius:50px;padding:7px 16px 7px 9px;margin-bottom:22px}
+.h-badge-dot{width:26px;height:26px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center}
+.h-badge-dot i{font-size:13px;color:var(--gd)}
+.h-badge span{font-weight:700;font-size:13px;color:var(--gd)}
+.hero h1{font-size:clamp(44px,5vw,68px);letter-spacing:-.04em;margin-bottom:20px}
+.hero h1 em{color:var(--g);font-style:normal;position:relative}
+.hero h1 em::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:4px;background:var(--gl);border-radius:2px}
+.h-sub{font-size:17px;color:var(--t2);line-height:1.7;max-width:440px;margin-bottom:34px;font-weight:500}
+.h-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.h-trust{display:flex;align-items:center;gap:18px;padding-top:24px;border-top:1px solid var(--br)}
+.trust-i{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--t2);font-weight:600}
+.trust-i i{font-size:16px;color:var(--g)}
+.tdiv{width:1px;height:18px;background:var(--br)}
+
+/* HERO VISUAL */
+.h-vis{position:relative}
+.h-img{border-radius:var(--rx);overflow:hidden;aspect-ratio:4/4.8;box-shadow:var(--shl)}
+.h-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.h-img:hover img{transform:scale(1.03)}
+.h-fc{position:absolute;background:#fff;border-radius:var(--r);box-shadow:0 12px 40px rgba(0,0,0,.13);padding:13px 17px}
+.h-fc.tl{top:26px;left:-22px;animation:fA 5s ease-in-out infinite}
+.h-fc.br{bottom:34px;right:-18px;animation:fB 6.5s ease-in-out infinite}
+@keyframes fA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fB{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+.fc-row{display:flex;align-items:center;gap:10px}
+.fc-ico{width:34px;height:34px;border-radius:9px;background:var(--gp);display:flex;align-items:center;justify-content:center}
+.fc-ico i{font-size:17px;color:var(--g)}
+.fc-lb{font-size:11px;color:var(--t3);font-weight:600}
+.fc-v{font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:800;color:var(--t)}
+.fc-g{color:var(--g)}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--g);display:inline-block;margin-right:4px;animation:p 2s infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* SHARED */
+section{padding:92px 0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gd);background:var(--gl);border-radius:50px;padding:5px 13px;margin-bottom:16px}
+.tag i{font-size:13px}
+.sec-t{font-size:clamp(32px,3.5vw,50px);letter-spacing:-.03em;margin-bottom:14px}
+.sec-s{color:var(--t2);font-size:17px;max-width:520px;line-height:1.7;margin-bottom:48px;font-weight:500}
+.ctr{text-align:center}
+.ctr .sec-s{margin-left:auto;margin-right:auto}
+
+/* CATEGORIES */
+.cats{background:var(--bg2)}
+.cats-g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cc{border-radius:var(--rl);overflow:hidden;background:var(--bg);border:1px solid var(--br);transition:all .3s;cursor:pointer;position:relative}
+.cc:hover{transform:translateY(-6px);box-shadow:var(--shm)}
+.cc-img{height:175px;overflow:hidden}
+.cc-img img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.cc:hover .cc-img img{transform:scale(1.08)}
+.cc-b{padding:16px}
+.cc-b h3{font-size:16px;font-weight:800;margin-bottom:3px}
+.cc-b p{font-size:13px;color:var(--t2)}
+.cc-arr{width:30px;height:30px;border-radius:50%;background:var(--gp);display:flex;align-items:center;justify-content:center;position:absolute;top:14px;right:14px;transition:all .3s}
+.cc-arr i{font-size:15px;color:var(--g)}
+.cc:hover .cc-arr{background:var(--g)}
+.cc:hover .cc-arr i{color:#fff}
+
+/* HOW */
+.how-g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hc{background:var(--bg);border:1px solid var(--br);border-radius:var(--rl);padding:38px 30px;transition:all .28s;position:relative;overflow:hidden}
+.hc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .28s}
+.hc:hover::after{transform:scaleX(1)}
+.hc:hover{transform:translateY(-5px);box-shadow:var(--shm)}
+.hc-step{font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:var(--gd);background:var(--gp);border:1px solid var(--gl);border-radius:50px;padding:3px 12px;display:inline-block;margin-bottom:18px;letter-spacing:.04em;text-transform:uppercase}
+.hc-ico{width:52px;height:52px;border-radius:14px;background:var(--gp);border:1px solid var(--gl);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.hc-ico i{font-size:24px;color:var(--g)}
+.hc h3{font-size:20px;margin-bottom:9px}
+.hc p{font-size:14px;color:var(--t2);line-height:1.7}
+
+/* FEATURES */
+.feat{background:var(--bg2)}
+.feat-lay{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.feat-img{border-radius:var(--rx);overflow:hidden;aspect-ratio:1/1.1;box-shadow:var(--shl);position:relative}
+.feat-img img{width:100%;height:100%;object-fit:cover}
+.feat-img-badge{position:absolute;bottom:26px;left:26px;right:26px;background:#fff;border-radius:var(--r);padding:15px 18px;display:flex;align-items:center;gap:13px;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.fib-ico{width:40px;height:40px;border-radius:11px;background:var(--gp);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fib-ico i{font-size:20px;color:var(--g)}
+.fib-sm{font-size:11px;color:var(--t2);font-weight:600;display:block}
+.fib-lg{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:800;color:var(--t);display:block}
+.feat-list{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+.fi{display:flex;align-items:flex-start;gap:13px;padding:18px;border-radius:var(--r);border:1px solid transparent;transition:all .22s}
+.fi:hover{background:var(--bg);border-color:var(--br);box-shadow:var(--sh)}
+.fi-ico{width:40px;height:40px;border-radius:11px;background:var(--gp);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.fi-ico i{font-size:19px;color:var(--g)}
+.fi h4{font-size:15px;margin-bottom:3px}
+.fi p{font-size:13px;color:var(--t2);line-height:1.6}
+
+/* JOIN */
+.join-g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.jc{border-radius:var(--rl);border:1.5px solid var(--br);padding:32px 26px;background:var(--bg);transition:all .28s}
+.jc:hover{border-color:var(--g);transform:translateY(-5px);box-shadow:var(--shm)}
+.jc.feat{background:var(--g);border-color:var(--g);color:#fff}
+.jc-img{width:100%;height:154px;border-radius:var(--r);overflow:hidden;margin-bottom:22px}
+.jc-img img{width:100%;height:100%;object-fit:cover}
+.jc h3{font-size:20px;margin-bottom:9px}
+.jc.feat h3{color:#fff}
+.jc>p{font-size:14px;color:var(--t2);margin-bottom:22px;line-height:1.65}
+.jc.feat>p{color:rgba(255,255,255,.82)}
+.jl{list-style:none;margin-bottom:24px;display:flex;flex-direction:column;gap:9px}
+.jl li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t2)}
+.jc.feat .jl li{color:rgba(255,255,255,.88)}
+.jl li i{font-size:15px;color:var(--g)}
+.jc.feat .jl li i{color:rgba(255,255,255,.7)}
+.jbtn{width:100%;justify-content:center;border-radius:10px}
+
+/* BLOCKCHAIN */
+.bc{background:var(--t);color:#fff}
+.bc-in{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;padding:80px 0}
+.bc-l{max-width:500px}
+.bc-l h2{font-size:clamp(26px,3vw,40px);color:#fff;margin-bottom:13px}
+.bc-l p{color:rgba(255,255,255,.55);font-size:16px;line-height:1.7;font-weight:500}
+.bc-pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.bcp{display:inline-flex;align-items:center;gap:7px;padding:8px 17px;border-radius:50px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:13px;font-weight:700;color:rgba(255,255,255,.78)}
+.bcp i{font-size:15px;color:var(--g)}
+.bc-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--rl);padding:26px 30px;min-width:290px}
+.bc-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.bc-row:last-child{border:none}
+.bc-k{font-size:13px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:7px;font-weight:500}
+.bc-k i{font-size:14px}
+.bc-v{font-size:13px;font-weight:700;color:#fff}
+.bcbg{font-size:11px;padding:3px 9px;border-radius:50px;font-weight:700}
+.bcg{background:rgba(28,184,90,.2);color:var(--g)}
+.bct{background:rgba(20,160,200,.15);color:#4DD9F0}
+
+/* APP */
+.app{background:var(--gp);border-top:1px solid var(--gl);border-bottom:1px solid var(--gl);text-align:center}
+.app .abadge{display:inline-flex;align-items:center;gap:6px;background:var(--gl);color:var(--gd);border:1px solid var(--gm);border-radius:50px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px}
+.app h2{font-size:clamp(30px,3.5vw,50px);margin-bottom:13px;letter-spacing:-.03em}
+.app>div>p{color:var(--t2);font-size:16px;max-width:460px;margin:0 auto 38px;font-weight:500}
+.store-row{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+.sbtn{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--br2);border-radius:13px;padding:12px 20px;opacity:.55;cursor:default}
+.sbtn-i i{font-size:26px;color:var(--t)}
+.sl1{font-size:11px;color:var(--t2);display:block;font-weight:600}
+.sl2{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:800;color:var(--t)}
+.stag{font-size:10px;font-weight:700;background:var(--gl);color:var(--gd);border-radius:50px;padding:2px 8px;margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
+
+/* FOOTER */
+footer{background:var(--t);color:rgba(255,255,255,.5);padding:60px 0 24px}
+.ft{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:24px}
+.fb-desc{font-size:14px;line-height:1.7;margin:13px 0 22px;max-width:260px;color:rgba(255,255,255,.45)}
+.soc-row{display:flex;gap:8px}
+.soc{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:all .18s}
+.soc:hover{background:var(--g);border-color:var(--g)}
+.soc i{font-size:16px;color:rgba(255,255,255,.5)}
+.soc:hover i{color:#fff}
+.fc-col h5{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:800;color:#fff;margin-bottom:16px}
+.fc-col a{display:block;font-size:13px;color:rgba(255,255,255,.45);margin-bottom:9px;transition:color .18s}
+.fc-col a:hover{color:#fff}
+.fbot{display:flex;align-items:center;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:10px}
+.fbot a{color:rgba(255,255,255,.35);transition:color .18s}
+.fbot a:hover{color:#fff}
+.fbot-links{display:flex;gap:18px}
+
+/* ANIMATIONS */
+.rv{opacity:0;transform:translateY(26px);transition:all .6s cubic-bezier(.22,.8,.22,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:960px){
+  .hero-in,.feat-lay{grid-template-columns:1fr}
+  .h-vis,.feat-img{display:none}
+  .cats-g{grid-template-columns:1fr 1fr}
+  .how-g{grid-template-columns:1fr}
+  .join-g{grid-template-columns:1fr}
+  .bc-in{flex-direction:column;padding:60px 0}
+  .ft{grid-template-columns:1fr 1fr;gap:30px}
+  .nl{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-i">
+    <a href="#" class="logo">
+      <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="#1CB85A"/>
+        <path d="M13 17h14l-1.8 11H14.8L13 17z" fill="white"/>
+        <path d="M16.5 17v-2a3.5 3.5 0 017 0v2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="17.2" cy="22.2" r="1.1" fill="#1CB85A"/>
+        <circle cx="22.8" cy="22.2" r="1.1" fill="#1CB85A"/>
+        <path d="M17.8 25.8c.7.8 4.2.8 4.8 0" stroke="#1CB85A" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-t">Fast<span>Buka</span></span>
+    </a>
+    <div class="nl">
+      <a href="#how">How It Works</a>
+      <a href="#categories">Browse</a>
+      <a href="#join">Join Us</a>
+      <a href="#blockchain">Crypto</a>
+    </div>
+    <div class="na">
+      <a href="login.html" class="signin">Sign In</a>
+      <a href="signup.html" class="btn btn-g" style="padding:10px 20px;font-size:14px">Get Started <i class="ti ti-arrow-right"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-in">
+      <div>
+        <div class="h-badge rv">
+          <div class="h-badge-dot"><i class="ti ti-bolt"></i></div>
+          <span>Delivering across Nigeria</span>
+        </div>
+        <h1 class="rv d1">
+          Fresh food,<br>
+          <em>fast delivery</em>,<br>
+          right to you.
+        </h1>
+        <p class="h-sub rv d2">
+          Order from local bukas, home chefs, and grocery stores near you. Pay with cash or crypto — powered by the BNB Smart Chain.
+        </p>
+        <div class="h-ctas rv d3">
+          <a href="signup.html?role=customer" class="btn btn-g btn-lg"><i class="ti ti-package"></i> Order Now</a>
+          <a href="signup.html?role=owner" class="btn btn-ol btn-lg"><i class="ti ti-building-store"></i> Register Your Buka</a>
+        </div>
+        <div class="h-trust rv">
+          <div class="trust-i"><i class="ti ti-check"></i> Free to join</div>
+          <div class="tdiv"></div>
+          <div class="trust-i"><i class="ti ti-shield-check"></i> Secure payments</div>
+          <div class="tdiv"></div>
+          <div class="trust-i"><i class="ti ti-wallet"></i> Crypto-enabled</div>
+        </div>
+      </div>
+      <div class="h-vis rv">
+        <div class="h-img">
+          <img src="https://platinumcookware.com/cdn/shop/articles/ChatGPT_Image_Aug_11_2025_at_01_13_47_PM.png?v=1754943248&width=1024?auto=format&fit=crop&w=800&q=80" alt="Nigerian food served and ready for delivery" loading="eager"/>
+        </div>
+        <div class="h-fc tl">
+          <div class="fc-row">
+            <div class="fc-ico"><i class="ti ti-check"></i></div>
+            <div>
+              <div class="fc-lb">Order confirmed</div>
+              <div class="fc-v">Jollof + Chicken</div>
+            </div>
+          </div>
+        </div>
+        <div class="h-fc br">
+          <div class="fc-row">
+            <div class="fc-ico"><i class="ti ti-motorbike"></i></div>
+            <div>
+              <div class="fc-lb"><span class="sdot"></span>On the way</div>
+              <div class="fc-v fc-g">ETA 14 mins</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats" id="categories">
+  <div class="container">
+    <div class="rv" style="margin-bottom:46px">
+      <div class="tag"><i class="ti ti-category"></i> What we deliver</div>
+      <h2 class="sec-t">Everything you need,<br>delivered.</h2>
+      <p class="sec-s">From a hot plate of egusi soup to your monthly groceries — if you need it, Fast Buka gets it to you.</p>
+    </div>
+    <div class="cats-g">
+      <div class="cc rv">
+        <div class="cc-img">
+          <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=500&q=80" alt="Nigerian local food"/>
+        </div>
+        <div class="cc-b"><h3>Local Food</h3><p>Bukas, home chefs, cooked meals</p></div>
+        <div class="cc-arr"><i class="ti ti-arrow-right"></i></div>
+      </div>
+      <div class="cc rv d1">
+        <div class="cc-img">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=80" alt="Fresh groceries"/>
+        </div>
+        <div class="cc-b"><h3>Groceries</h3><p>Fresh produce, pantry staples</p></div>
+        <div class="cc-arr"><i class="ti ti-arrow-right"></i></div>
+      </div>
+      <div class="cc rv d2">
+        <div class="cc-img">
+          <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=500&q=80" alt="Snacks"/>
+        </div>
+        <div class="cc-b"><h3>Snacks & Drinks</h3><p>Chin chin, biscuits, beverages</p></div>
+        <div class="cc-arr"><i class="ti ti-arrow-right"></i></div>
+      </div>
+      <div class="cc rv d3">
+        <div class="cc-img">
+          <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=500&q=80" alt="Household items"/>
+        </div>
+        <div class="cc-b"><h3>Household Items</h3><p>Toiletries, cleaning, personal care</p></div>
+        <div class="cc-arr"><i class="ti ti-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="ctr rv" style="margin-bottom:52px">
+      <div class="tag" style="margin:0 auto 16px"><i class="ti ti-route"></i> How It Works</div>
+      <h2 class="sec-t">Three ways to use Fast Buka</h2>
+      <p class="sec-s" style="margin-left:auto;margin-right:auto">Whether you're ordering a meal, running a buka, or delivering on a bike — there's a role for you.</p>
+    </div>
+    <div class="how-g">
+      <div class="hc rv">
+        <span class="hc-step">Customer</span>
+        <div class="hc-ico"><i class="ti ti-user"></i></div>
+        <h3>Order & Enjoy</h3>
+        <p>Create a free account, browse bukas and shops nearby, pick your order, and pay — with Naira or USDT. Your personal BNB wallet is auto-created at sign-up, no setup needed.</p>
+      </div>
+      <div class="hc rv d1">
+        <span class="hc-step">Buka Owner</span>
+        <div class="hc-ico"><i class="ti ti-building-store"></i></div>
+        <h3>List & Earn</h3>
+        <p>Register your stall, home kitchen, or store. List food, groceries, snacks, or household items. Accept orders and receive instant payment in crypto or Naira — directly to your wallet.</p>
+      </div>
+      <div class="hc rv d2">
+        <span class="hc-step">Rider</span>
+        <div class="hc-ico"><i class="ti ti-motorbike"></i></div>
+        <h3>Deliver & Get Paid</h3>
+        <p>Sign up as a dispatch rider, pick up nearby orders, and work on your own schedule. Track earnings in real time — you get paid per drop, every single time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat" id="features">
+  <div class="container">
+    <div class="feat-lay">
+      <div class="feat-img rv">
+        <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?auto=format&fit=crop&w=700&q=80" alt="Dispatch rider on a delivery"/>
+        <div class="feat-img-badge">
+          <div class="fib-ico"><i class="ti ti-trending-up"></i></div>
+          <div>
+            <span class="fib-sm">Riders on the platform</span>
+            <span class="fib-lg">Grow your income with Fast Buka</span>
+          </div>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="tag"><i class="ti ti-star"></i> Why Fast Buka</div>
+        <h2 class="sec-t" style="margin-bottom:8px">Built for real Nigerian daily life.</h2>
+        <p class="sec-s" style="margin-bottom:14px">Fast, simple, and genuinely useful — designed around how people actually eat, shop, and work.</p>
+        <div class="feat-list">
+          <div class="fi">
+            <div class="fi-ico"><i class="ti ti-map-pin"></i></div>
+            <div>
+              <h4>Hyper-local delivery</h4>
+              <p>We connect you with sellers in your area, keeping delivery times short and food arriving hot.</p>
+            </div>
+          </div>
+          <div class="fi">
+            <div class="fi-ico"><i class="ti ti-wallet"></i></div>
+            <div>
+              <h4>Crypto wallet included — no setup</h4>
+              <p>Every account includes a BNB Smart Chain wallet. Fund it in Naira; we handle the conversion automatically.</p>
+            </div>
+          </div>
+          <div class="fi">
+            <div class="fi-ico"><i class="ti ti-truck-delivery"></i></div>
+            <div>
+              <h4>Real-time order tracking</h4>
+              <p>Live rider location and order status from the moment you place it to the moment it arrives.</p>
+            </div>
+          </div>
+          <div class="fi">
+            <div class="fi-ico"><i class="ti ti-chart-bar"></i></div>
+            <div>
+              <h4>Seller and rider dashboards</h4>
+              <p>Manage orders, track earnings, and analyse your top items from a dedicated dashboard built for you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="container">
+    <div class="ctr rv" style="margin-bottom:48px">
+      <div class="tag" style="margin:0 auto 16px"><i class="ti ti-users"></i> Join Fast Buka</div>
+      <h2 class="sec-t">Pick your role. Start today.</h2>
+      <p class="sec-s" style="margin-left:auto;margin-right:auto">Three ways to be part of the platform — all free to join.</p>
+    </div>
+    <div class="join-g">
+      <div class="jc rv">
+        <div class="jc-img">
+          <img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?auto=format&fit=crop&w=600&q=80" alt="Customer ordering food"/>
+        </div>
+        <h3>Customer</h3>
+        <p>Order food, groceries, and household items from verified local sellers around you.</p>
+        <ul class="jl">
+          <li><i class="ti ti-check"></i> Browse local bukas and stores</li>
+          <li><i class="ti ti-check"></i> Pay with Naira or crypto</li>
+          <li><i class="ti ti-check"></i> Live delivery tracking</li>
+        </ul>
+        <a href="signup.html?role=customer" class="btn btn-ol jbtn">Create Customer Account</a>
+      </div>
+      <div class="jc feat rv d1">
+        <div class="jc-img">
+          <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=600&q=80" alt="Local food stall buka"/>
+        </div>
+        <h3>Buka / Shop Owner</h3>
+        <p>List your kitchen, stall, or shop and start receiving orders from customers nearby.</p>
+        <ul class="jl">
+          <li><i class="ti ti-check"></i> Sell food, groceries, or household items</li>
+          <li><i class="ti ti-check"></i> Receive Naira or USDT payments</li>
+          <li><i class="ti ti-check"></i> Full seller management dashboard</li>
+        </ul>
+        <a href="signup.html?role=owner" class="btn btn-wh jbtn">Register Your Buka</a>
+      </div>
+      <div class="jc rv d2">
+        <div class="jc-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Dispatch rider"/>
+        </div>
+        <h3>Dispatch Rider</h3>
+        <p>Earn money on your schedule. Accept local deliveries and get paid per successful drop.</p>
+        <ul class="jl">
+          <li><i class="ti ti-check"></i> Flexible hours, work when you want</li>
+          <li><i class="ti ti-check"></i> Earn per delivery, paid promptly</li>
+          <li><i class="ti ti-check"></i> Rider earnings dashboard</li>
+        </ul>
+        <a href="signup.html?role=rider" class="btn btn-ol jbtn">Register as Rider</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCKCHAIN -->
+<section class="bc" id="blockchain">
+  <div class="container">
+    <div class="bc-in">
+      <div class="bc-l rv">
+        <div class="tag" style="background:rgba(255,255,255,.08);color:var(--g);border:1px solid rgba(28,184,90,.22);margin-bottom:18px">
+          <i class="ti ti-currency-bitcoin"></i> Crypto Payments
+        </div>
+        <h2>Backed by the BNB Smart Chain.</h2>
+        <p>Every account comes with a secure, auto-generated BNB wallet. Fund it in Naira with our fiat on-ramp, spend it on the platform, and withdraw anytime via fiat off-ramp.</p>
+        <div class="bc-pills">
+          <span class="bcp"><i class="ti ti-brand-binance"></i> BNB Smart Chain</span>
+          <span class="bcp"><i class="ti ti-currency-dollar"></i> USDT BEP-20</span>
+          <span class="bcp"><i class="ti ti-arrows-exchange"></i> Fiat On / Off Ramp</span>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="bc-card">
+          <div class="bc-row">
+            <span class="bc-k"><i class="ti ti-network"></i> Network</span>
+            <span class="bc-v"><span class="bcbg bcg">BNB Chain</span></span>
+          </div>
+          <div class="bc-row">
+            <span class="bc-k"><i class="ti ti-coin"></i> Token</span>
+            <span class="bc-v"><span class="bcbg bct">USDT BEP-20</span></span>
+          </div>
+          <div class="bc-row">
+            <span class="bc-k"><i class="ti ti-wallet"></i> Wallet</span>
+            <span class="bc-v">Auto-generated at sign-up</span>
+          </div>
+          <div class="bc-row">
+            <span class="bc-k"><i class="ti ti-arrow-bar-to-down"></i> On-Ramp</span>
+            <span class="bc-v">NGN → USDT</span>
+          </div>
+          <div class="bc-row">
+            <span class="bc-k"><i class="ti ti-arrow-bar-up"></i> Off-Ramp</span>
+            <span class="bc-v">USDT → NGN</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP COMING SOON -->
+<section class="app" id="app">
+  <div class="container ctr">
+    <div class="rv">
+      <div class="abadge"><i class="ti ti-device-mobile"></i> Mobile App</div>
+      <h2 class="sec-t">The Fast Buka app<br>is coming soon.</h2>
+      <p>Order, manage your buka, or track deliveries from your phone. Available on iOS and Android — launching soon.</p>
+      <div class="store-row">
+        <div class="sbtn">
+          <div class="sbtn-i"><i class="ti ti-brand-apple"></i></div>
+          <div>
+            <span class="sl1">Available on the</span>
+            <span class="sl2">App Store <span class="stag">Soon</span></span>
+          </div>
+        </div>
+        <div class="sbtn">
+          <div class="sbtn-i"><i class="ti ti-brand-google-play"></i></div>
+          <div>
+            <span class="sl1">Get it on</span>
+            <span class="sl2">Google Play <span class="stag">Soon</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="ft">
+      <div>
+        <a href="#" class="logo">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="#1CB85A"/>
+            <path d="M13 17h14l-1.8 11H14.8L13 17z" fill="white"/>
+            <path d="M16.5 17v-2a3.5 3.5 0 017 0v2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="17.2" cy="22.2" r="1.1" fill="#1CB85A"/>
+            <circle cx="22.8" cy="22.2" r="1.1" fill="#1CB85A"/>
+            <path d="M17.8 25.8c.7.8 4.2.8 4.8 0" stroke="#1CB85A" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-t" style="color:#fff;margin-left:10px">Fast<span>Buka</span></span>
+        </a>
+        <p class="fb-desc">Nigeria's local food and grocery delivery platform, powered by blockchain payments on the BNB Smart Chain.</p>
+        <div class="soc-row">
+          <a href="#" class="soc"><i class="ti ti-brand-x"></i></a>
+          <a href="#" class="soc"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" class="soc"><i class="ti ti-brand-whatsapp"></i></a>
+          <a href="#" class="soc"><i class="ti ti-brand-telegram"></i></a>
+        </div>
+      </div>
+      <div class="fc-col">
+        <h5>Platform</h5>
+        <a href="#">For Customers</a>
+        <a href="#">For Bukas</a>
+        <a href="#">For Riders</a>
+      </div>
+      <div class="fc-col">
+        <h5>Payments</h5>
+        <a href="#">Your Wallet</a>
+        <a href="#">Fiat On-Ramp</a>
+        <a href="#">USDT Payments</a>
+      </div>
+      <div class="fc-col">
+        <h5>Company</h5>
+        <a href="#">About Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2025 Fast Buka. All rights reserved.</span>
+      <div class="fbot-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+      <span>Made with care in Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)} });
+}, {threshold:.1});
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
